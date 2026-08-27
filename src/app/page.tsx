@@ -25,7 +25,6 @@ import {
   Workflow,
   Star,
   ChevronRight,
-  Globe,
   CalendarDays,
   Layers,
   Activity
@@ -38,13 +37,13 @@ const FloatingTaskCard = ({ delay = 0, className = "" }: { delay?: number; class
   <motion.div
     initial={{ opacity: 0, y: 20, scale: 0.9 }}
     animate={{ opacity: 1, y: 0, scale: 1 }}
-    transition={{ delay, duration: 0.6, ease: "easeOut" }}
+    transition={{ delay, duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
     className={`bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-4 ${className}`}
   >
     <div className="flex items-center justify-between mb-3">
       <div className="flex items-center space-x-2">
-        <div className="w-2 h-2 bg-[#C9F223] rounded-full"></div>
-        <span className="text-white/80 text-sm font-medium">AI Suggestion</span>
+        <Sparkles className="w-4 h-4 text-[#C9F223]" />
+        <span className="text-white/80 text-sm font-medium">Smart Suggestion</span>
       </div>
       <span className="text-[#C9F223] text-xs font-semibold">HIGH ROI</span>
     </div>
@@ -96,9 +95,10 @@ const LiveDemoCard = ({
   <motion.div
     initial={{ opacity: 0, y: 30, rotateX: 10 }}
     whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
-    transition={{ delay, duration: 0.6, ease: "easeOut" }}
+    viewport={{ once: true, margin: "-100px" }}
+    transition={{ delay, duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
     whileHover={{ y: -5, scale: 1.02 }}
-    className={`bg-white rounded-xl shadow-lg border border-gray-100 p-6 ${className}`}
+    className={`bg-white rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 p-6 hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] transition-shadow duration-300 ${className}`}
   >
     <div className="flex items-center justify-between mb-4">
       <div className="flex items-center space-x-3">
@@ -118,7 +118,7 @@ const LiveDemoCard = ({
       </span>
     </div>
     <h4 className="font-semibold text-gray-900 mb-2">{title}</h4>
-    <p className="text-gray-600 text-sm mb-4">[AI Analysis Details]</p>
+    <p className="text-gray-600 text-sm mb-4">Analyzing contextual factors for optimized decision making.</p>
          <div className="flex items-center justify-between">
        <span className="text-[#9b0e8d] text-sm font-semibold">ROI: +{Math.floor(Math.random() * 80 + 15)}%</span>
        <ChevronRight className="h-4 w-4 text-gray-400" />
@@ -309,6 +309,7 @@ export default function LandingPage() {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
               className="md:hidden bg-white border-t border-gray-100"
             >
               <div className="px-6 py-4 space-y-4">
@@ -350,7 +351,7 @@ export default function LandingPage() {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1, duration: 0.6 }}
+              transition={{ delay: 0.1, duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
               className="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-5 py-2 text-sm text-white/70 font-medium tracking-wide"
             >
               <span className="w-1.5 h-1.5 bg-[#C9F223] rounded-full"></span>
@@ -361,7 +362,7 @@ export default function LandingPage() {
             <motion.h1 
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.8 }}
+              transition={{ delay: 0.2, duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
               className="text-5xl sm:text-6xl lg:text-7xl font-bold text-white leading-[1.1] tracking-tight"
             >
               Stop Guessing.
@@ -373,7 +374,7 @@ export default function LandingPage() {
             <motion.p 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3, duration: 0.6 }}
+              transition={{ delay: 0.3, duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
               className="text-lg lg:text-xl text-white/70 leading-relaxed max-w-2xl mx-auto"
             >
               Ventry connects to your Shopify and QuickBooks data, then uses reinforcement learning to surface the decisions that actually move your margins.
@@ -383,7 +384,7 @@ export default function LandingPage() {
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5, duration: 0.6 }}
+              transition={{ delay: 0.5, duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
               className="flex flex-row gap-4 justify-center"
             >
               <motion.div 
@@ -428,7 +429,8 @@ export default function LandingPage() {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, duration: 0.8 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ delay: 0.2, duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
             className="grid md:grid-cols-3 gap-8"
           >
             <div className="text-center">
@@ -453,10 +455,11 @@ export default function LandingPage() {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
             className="text-center mb-16"
           >
-            <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
+            <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6 tracking-tight">
               Real Results, Measured Impact
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
@@ -468,7 +471,8 @@ export default function LandingPage() {
           <motion.div
             initial={{ opacity: 0, y: 30, scale: 0.95 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ delay: 0.2, duration: 0.8 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ delay: 0.2, duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
             className="bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden"
           >
             {/* Dashboard Header */}
@@ -493,7 +497,8 @@ export default function LandingPage() {
                 <motion.div
                   initial={{ opacity: 0, scale: 0.9 }}
                   whileInView={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 0.3, duration: 0.5 }}
+                  viewport={{ once: true, margin: "-50px" }}
+                  transition={{ delay: 0.3, duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
                   className="bg-gradient-to-br from-[#142E24] to-[#2D5A44] rounded-xl p-4 text-white"
                 >
                   <div className="text-2xl font-bold text-[#C9F223]">24</div>
@@ -504,7 +509,8 @@ export default function LandingPage() {
                 <motion.div
                   initial={{ opacity: 0, scale: 0.9 }}
                   whileInView={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 0.4, duration: 0.5 }}
+                  viewport={{ once: true, margin: "-50px" }}
+                  transition={{ delay: 0.4, duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
                   className="bg-white border-2 border-[#C9F223]/20 rounded-xl p-4"
                 >
                   <div className="text-2xl font-bold text-[#142E24]">3</div>
@@ -515,7 +521,8 @@ export default function LandingPage() {
                 <motion.div
                   initial={{ opacity: 0, scale: 0.9 }}
                   whileInView={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 0.5, duration: 0.5 }}
+                  viewport={{ once: true, margin: "-50px" }}
+                  transition={{ delay: 0.5, duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
                   className="bg-white border-2 border-[#C9F223]/20 rounded-xl p-4"
                 >
                   <div className="text-2xl font-bold text-[#142E24]">RL</div>
@@ -526,7 +533,8 @@ export default function LandingPage() {
                 <motion.div
                   initial={{ opacity: 0, scale: 0.9 }}
                   whileInView={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 0.6, duration: 0.5 }}
+                  viewport={{ once: true, margin: "-50px" }}
+                  transition={{ delay: 0.6, duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
                   className="bg-gradient-to-br from-[#9b0e8d] to-[#c41e3a] rounded-xl p-4 text-white"
                 >
                   <div className="text-2xl font-bold">ROI</div>
@@ -541,7 +549,8 @@ export default function LandingPage() {
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
                   whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.7, duration: 0.6 }}
+                  viewport={{ once: true, margin: "-100px" }}
+                  transition={{ delay: 0.7, duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
                   className="bg-gray-50 rounded-xl p-6"
                 >
                   <div className="flex items-center justify-between mb-4">
@@ -567,7 +576,8 @@ export default function LandingPage() {
                 <motion.div
                   initial={{ opacity: 0, x: 30 }}
                   whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.7, duration: 0.6 }}
+                  viewport={{ once: true, margin: "-100px" }}
+                  transition={{ delay: 0.7, duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
                   className="bg-gray-50 rounded-xl p-6"
                 >
                   <div className="flex items-center justify-between mb-4">
@@ -605,10 +615,11 @@ export default function LandingPage() {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
             className="text-center mb-16"
           >
-            <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
+            <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6 tracking-tight">
               How It Works
             </h2>
           
@@ -619,13 +630,14 @@ export default function LandingPage() {
             <motion.div
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.6 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ delay: 0.2, duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
               className="text-center group"
             >
                              <div className="bg-[#9b0e8d]/10 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6 group-hover:bg-[#9b0e8d]/20 transition-colors">
                  <Database className="h-10 w-10 text-[#9b0e8d]" />
                </div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-4">1. Analyze Ops Data</h3>
+              <h3 className="text-2xl font-bold text-gray-900 mb-4 tracking-tight">1. Analyze Ops Data</h3>
               <p className="text-gray-600 mb-6">
                 Analyzes your sales, inventory, and customer trends from Shopify and QuickBooks to surface the most impactful business decisions.
               </p>
@@ -643,13 +655,14 @@ export default function LandingPage() {
             <motion.div
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.6 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ delay: 0.4, duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
               className="text-center group"
             >
                              <div className="bg-[#C9F223]/90 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6 group-hover:bg-[#C9F223]/90 transition-colors">
                              <TrendingUp className="h-10 w-10 text-[#A7C700] drop-shadow-md" />
                </div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-4">2. Creates Strategic Tasks</h3>
+              <h3 className="text-2xl font-bold text-gray-900 mb-4 tracking-tight">2. Creates Strategic Tasks</h3>
               <p className="text-gray-600 mb-6">
               RL engine simulates operational decisions and generates actions with predicted ROI—prioritizing the ones most likely to drive growth and efficiency.
               </p>
@@ -666,15 +679,16 @@ export default function LandingPage() {
             <motion.div
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6, duration: 0.6 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ delay: 0.6, duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
               className="text-center group"
             >
                              <div className="bg-[#9b0e8d]/10 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6 group-hover:bg-[#9b0e8d]/20 transition-colors">
                  <Workflow className="h-10 w-10 text-[#9b0e8d]" />
                </div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-4">3. Execute via Integrations</h3>
+              <h3 className="text-2xl font-bold text-gray-900 mb-4 tracking-tight">3. Execute via Integrations</h3>
               <p className="text-gray-600 mb-6">
-              Tasks are sent through Slack for your approval before anything happens—you're always in control, and auto-execution can be turned off anytime. Approved actions are then carried out via QuickBooks, seamlessly.
+              Tasks are sent through Slack for your approval before anything happens&mdash;you&apos;re always in control, and auto-execution can be turned off anytime. Approved actions are then carried out via QuickBooks, seamlessly.
               </p>
               <div className="bg-gray-50 rounded-xl p-6 group-hover:bg-gray-100 transition-colors">
                 <div className="text-sm text-gray-500 mb-2">Execution Channels</div>
@@ -694,10 +708,11 @@ export default function LandingPage() {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
             className="text-center mb-16"
           >
-            <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
+            <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6 tracking-tight">
               See It In Action
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
@@ -712,7 +727,7 @@ export default function LandingPage() {
                  whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
                  transition={{ delay: 0.2, duration: 0.6, ease: "easeOut" }}
                  whileHover={{ y: -5, scale: 1.02 }}
-                 className="bg-white rounded-xl shadow-lg border border-gray-100 p-6"
+                 className="bg-white rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 p-6 hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] transition-shadow duration-300"
                >
                  <div className="flex items-center justify-between mb-4">
                    <div className="flex items-center space-x-3">
@@ -736,7 +751,7 @@ export default function LandingPage() {
                  whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
                  transition={{ delay: 0.4, duration: 0.6, ease: "easeOut" }}
                  whileHover={{ y: -5, scale: 1.02 }}
-                 className="bg-white rounded-xl shadow-lg border border-gray-100 p-6"
+                 className="bg-white rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 p-6 hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] transition-shadow duration-300"
                >
                  <div className="flex items-center justify-between mb-4">
                    <div className="flex items-center space-x-3">
@@ -760,7 +775,7 @@ export default function LandingPage() {
                  whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
                  transition={{ delay: 0.6, duration: 0.6, ease: "easeOut" }}
                  whileHover={{ y: -5, scale: 1.02 }}
-                 className="bg-white rounded-xl shadow-lg border border-gray-100 p-6"
+                 className="bg-white rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 p-6 hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] transition-shadow duration-300"
                >
                  <div className="flex items-center justify-between mb-4">
                    <div className="flex items-center space-x-3">
@@ -784,8 +799,9 @@ export default function LandingPage() {
               <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
                 whileInView={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.8, duration: 0.6 }}
-                className="bg-white rounded-xl shadow-lg border border-gray-100 p-6"
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ delay: 0.8, duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+                className="bg-white rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 p-6 hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] transition-shadow duration-300"
               >
                                  <div className="flex items-center space-x-3 mb-4">
                    <MessageSquare className="h-6 w-6 text-[#9b0e8d]" />
@@ -796,7 +812,7 @@ export default function LandingPage() {
                      <strong>RL agent:</strong> New task recommendation:
                    </div>
                    <div className="text-sm text-gray-800 mb-2">
-                     "Restock 25 units of Smart Light Bulbs"
+                     &quot;Restock 25 units of Smart Light Bulbs&quot;
                    </div>
                    <div className="text-sm text-[#9b0e8d] font-semibold mb-2">
                      Predicted ROI: +35% (~$435)
@@ -815,8 +831,9 @@ export default function LandingPage() {
               <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
                 whileInView={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 1.0, duration: 0.6 }}
-                className="bg-white rounded-xl shadow-lg border border-gray-100 p-6"
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ delay: 1.0, duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+                className="bg-white rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 p-6 hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] transition-shadow duration-300"
               >
                                  <div className="flex items-center space-x-3 mb-4">
                    <Calculator className="h-6 w-6 text-[#9b0e8d]" />
@@ -848,10 +865,11 @@ export default function LandingPage() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
             className="text-center mb-12"
           >
-            <h3 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-4">
+            <h3 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-4 tracking-tight">
               Seamlessly Integrates With Your Stack
             </h3>
             <p className="text-gray-600 max-w-2xl mx-auto">
@@ -873,7 +891,8 @@ export default function LandingPage() {
                 key={integration.name}
                 initial={{ opacity: 0, scale: 0.8 }}
                 whileInView={{ opacity: 1, scale: 1 }}
-                transition={{ delay: index * 0.1, duration: 0.5 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ delay: index * 0.1, duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
                 whileHover={{ scale: 1.1, y: -5 }}
                 className="flex flex-col items-center p-6 bg-gray-50 rounded-xl hover:bg-white hover:shadow-lg transition-all cursor-pointer"
               >
@@ -889,7 +908,8 @@ export default function LandingPage() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.8, duration: 0.6 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ delay: 0.8, duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
             className="mt-12 text-center"
           >
             <p className="text-gray-500 text-sm mb-4">Coming Soon</p>
@@ -908,10 +928,11 @@ export default function LandingPage() {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
             className="text-center mb-16"
           >
-            <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
+            <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6 tracking-tight">
               Powerful Features for Your Business
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
@@ -941,7 +962,8 @@ export default function LandingPage() {
                 key={index}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.2, duration: 0.6 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ delay: index * 0.2, duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
                 whileHover={{ y: -5 }}
                 className="text-center group"
               >
@@ -964,13 +986,14 @@ export default function LandingPage() {
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
               >
-                <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
-                  You're Always in Control
+                <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6 tracking-tight">
+                  You&apos;re Always in Control
                 </h2>
                 <p className="text-xl text-gray-600 mb-8 leading-relaxed">
-                  Worried about AI taking over? Don't be. Ventry is designed to empower, not replace you.
+                  Worried about AI taking over? Don&apos;t be. Ventry is designed to empower, not replace you.
                 </p>
                 
                 <div className="space-y-6">
@@ -1011,14 +1034,14 @@ export default function LandingPage() {
               <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
                 whileInView={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.2, duration: 0.8 }}
+                transition={{ delay: 0.2, duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
                 className="bg-gray-50 rounded-2xl p-8"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between p-4 bg-white rounded-lg shadow-sm">
                     <div className="flex items-center space-x-3">
-                      <div className="w-3 h-3 bg-yellow-500 rounded-full"></div>
-                      <span className="text-sm font-medium text-gray-700">AI Suggestion</span>
+                      <Sparkles className="w-4 h-4 text-yellow-500" />
+                      <span className="text-sm font-medium text-gray-700">Smart Suggestion</span>
                     </div>
                     <span className="text-xs px-2 py-1 bg-yellow-100 text-yellow-700 rounded-full font-medium">
                       PENDING YOUR APPROVAL
@@ -1048,243 +1071,6 @@ export default function LandingPage() {
                 </div>
               </motion.div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Meet the Founder Section */}
-      <section className="py-20 bg-gradient-to-br from-gray-50 to-gray-100 relative overflow-hidden">
-        {/* Background Decorations */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <motion.div
-            animate={{ rotate: 360 }}
-            transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-            className="absolute top-10 right-10 w-64 h-64 border border-[#C9F223]/10 rounded-full"
-          />
-          <motion.div
-            animate={{ y: [0, -20, 0], scale: [1, 1.1, 1] }}
-            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute bottom-20 left-10 w-8 h-8 bg-[#C9F223]/20 rounded-full"
-          />
-          <motion.div
-            animate={{ x: [0, 20, 0] }}
-            transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute top-1/2 right-20 w-4 h-4 bg-[#9b0e8d]/30 rounded-full"
-          />
-          <div className="absolute top-20 left-1/4 w-px h-32 bg-gradient-to-b from-[#C9F223]/30 to-transparent" />
-          <div className="absolute bottom-32 right-1/3 w-32 h-px bg-gradient-to-r from-[#9b0e8d]/30 to-transparent" />
-        </div>
-
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-center mb-16"
-          >
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1, duration: 0.6 }}
-              className="text-[#9b0e8d] text-sm font-semibold tracking-wide mb-4"
-            >
-              Leadership & Vision
-            </motion.div>
-            <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
-              Meet the Founder
-            </h2>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.6 }}
-              className="text-xl text-gray-600 max-w-3xl mx-auto"
-            >
-              Building the future of AI-powered business optimization
-            </motion.p>
-          </motion.div>
-
-          {/* Enhanced Founder Card */}
-          <div className="flex justify-center">
-            <motion.div
-              initial={{ opacity: 0, y: 50, scale: 0.9 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ delay: 0.3, duration: 0.8, ease: "easeOut" }}
-              whileHover={{ y: -10, boxShadow: "0 25px 50px rgba(0, 0, 0, 0.15)" }}
-              className="bg-white/80 backdrop-blur-sm rounded-3xl p-12 lg:p-16 shadow-2xl border border-white/50 max-w-4xl w-full relative"
-              style={{
-                background: "linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.7) 100%)",
-                boxShadow: "0 20px 40px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(255,255,255,0.3)"
-              }}
-            >
-              {/* Floating Orbs */}
-              <div className="absolute top-6 right-6 w-3 h-3 bg-[#C9F223] rounded-full animate-pulse"></div>
-              <div className="absolute bottom-8 left-8 w-2 h-2 bg-[#9b0e8d] rounded-full animate-pulse" style={{ animationDelay: "1s" }}></div>
-
-              <div className="grid lg:grid-cols-2 gap-12 items-center">
-                {/* Left: Photo and Basic Info */}
-                <div className="text-center lg:text-left">
-                  {/* Professional Photo */}
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: 0.4, duration: 0.6 }}
-                    whileHover={{ scale: 1.05 }}
-                    className="relative mb-8 inline-block"
-                  >
-                    <div className="relative">
-                      <img 
-                        src="/myphoto.jpg" 
-                        alt="Jiaren Lyu - Founder & CEO"
-                        className="w-64 h-64 object-cover rounded-2xl shadow-2xl"
-                        style={{
-                          filter: "drop-shadow(0 0 20px rgba(26, 66, 49, 0.3))"
-                        }}
-                      />
-                      <div className="absolute inset-0 rounded-2xl bg-gradient-to-t from-[#142E24]/20 to-transparent"></div>
-                    </div>
-                    {/* Animated Border */}
-                    <motion.div
-                      animate={{ 
-                        boxShadow: [
-                          "0 0 20px rgba(201, 242, 35, 0.3)",
-                          "0 0 40px rgba(201, 242, 35, 0.6)",
-                          "0 0 20px rgba(201, 242, 35, 0.3)"
-                        ]
-                      }}
-                      transition={{
-                        duration: 3,
-                        repeat: Infinity,
-                        ease: "easeInOut"
-                      }}
-                      className="absolute -inset-2 rounded-3xl border-2 border-[#C9F223]/30 pointer-events-none"
-                    />
-                  </motion.div>
-                  
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.5, duration: 0.6 }}
-                  >
-                    <h3 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">Jiaren Lyu</h3>
-                    <p className="text-[#9b0e8d] font-semibold text-2xl mb-6">Founder & CEO</p>
-                  </motion.div>
-                </div>
-
-                {/* Right: Fundraising & Contact */}
-                <div className="space-y-8">
-                  {/* Fundraising Status */}
-                  <motion.div
-                    initial={{ opacity: 0, x: 30 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.6, duration: 0.6 }}
-                    className="relative"
-                  >
-                    <div className="bg-gradient-to-br from-[#142E24] to-[#2D5A44] rounded-2xl p-8 text-white relative overflow-hidden">
-                      <div className="absolute inset-0 bg-gradient-to-br from-[#C9F223]/10 to-transparent"></div>
-                      <div className="relative z-10">
-                        <motion.div
-                          animate={{ scale: [1, 1.1, 1] }}
-                          transition={{ duration: 2, repeat: Infinity }}
-                          className="w-12 h-12 bg-[#C9F223] rounded-full flex items-center justify-center mb-6 mx-auto lg:mx-0"
-                        >
-                          <span className="text-[#142E24] text-2xl">🚀</span>
-                        </motion.div>
-                        <h4 className="text-2xl font-bold mb-4 text-center lg:text-left">Currently Raising Seed Round</h4>
-                        <div className="space-y-3 text-center lg:text-left">
-                          <p className="text-[#C9F223] font-semibold text-lg">
-                            $200K - $1M Investment Range
-                          </p>
-                          <p className="text-white/80">
-                            $3M Post-Money Valuation
-                          </p>
-                          <motion.div
-                            animate={{ 
-                              boxShadow: [
-                                "0 0 10px rgba(201, 242, 35, 0.3)",
-                                "0 0 20px rgba(201, 242, 35, 0.6)",
-                                "0 0 10px rgba(201, 242, 35, 0.3)"
-                              ]
-                            }}
-                            transition={{
-                              duration: 2,
-                              repeat: Infinity,
-                              ease: "easeInOut"
-                            }}
-                            className="inline-block bg-[#C9F223]/20 text-[#C9F223] px-4 py-2 rounded-full text-sm font-bold border border-[#C9F223]/50"
-                          >
-                            Open for Investors
-                          </motion.div>
-                        </div>
-                      </div>
-                    </div>
-                  </motion.div>
-
-                  {/* Contact Links */}
-                  <motion.div
-                    initial={{ opacity: 0, x: 30 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.7, duration: 0.6 }}
-                    className="space-y-4"
-                  >
-                    <h4 className="text-xl font-bold text-gray-900 text-center lg:text-left mb-6">Connect & Learn More</h4>
-                    
-                    <div className="space-y-3">
-                      <motion.a 
-                        href="https://jiaren-iota.vercel.app/" 
-                        target="_blank" 
-                        rel="noopener noreferrer"
-                        whileHover={{ scale: 1.05, x: 10 }}
-                        whileTap={{ scale: 0.95 }}
-                        className="flex items-center gap-4 p-4 bg-[#142E24] text-white rounded-xl hover:bg-[#2a5d42] transition-all shadow-lg group"
-                      >
-                        <div className="w-12 h-12 bg-[#C9F223] rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
-                          <Globe className="h-6 w-6 text-[#142E24]" />
-                        </div>
-                        <div>
-                          <div className="font-semibold">Personal Website</div>
-                          <div className="text-sm text-white/70">jiaren-iota.vercel.app</div>
-                        </div>
-                        <ChevronRight className="h-5 w-5 ml-auto group-hover:translate-x-1 transition-transform" />
-                      </motion.a>
-                      
-                      <motion.a 
-                        href="mailto:jiarenlyu@gmail.com"
-                        whileHover={{ scale: 1.05, x: 10 }}
-                        whileTap={{ scale: 0.95 }}
-                        className="flex items-center gap-4 p-4 bg-[#9b0e8d] text-white rounded-xl hover:bg-[#7a0b6f] transition-all shadow-lg group"
-                      >
-                        <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
-                          <span className="text-[#9b0e8d] text-xl">✉️</span>
-                        </div>
-                        <div>
-                          <div className="font-semibold">Email Direct</div>
-                          <div className="text-sm text-white/70">jiarenlyu@gmail.com</div>
-                        </div>
-                        <ChevronRight className="h-5 w-5 ml-auto group-hover:translate-x-1 transition-transform" />
-                      </motion.a>
-                      
-                      <motion.a 
-                        href="https://www.instagram.com/pascaldamonpacino/" 
-                        target="_blank" 
-                        rel="noopener noreferrer"
-                        whileHover={{ scale: 1.05, x: 10 }}
-                        whileTap={{ scale: 0.95 }}
-                        className="flex items-center gap-4 p-4 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-xl hover:from-purple-600 hover:to-pink-600 transition-all shadow-lg group"
-                      >
-                        <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
-                          <span className="text-purple-500 text-xl">📷</span>
-                        </div>
-                        <div>
-                          <div className="font-semibold">Instagram</div>
-                          <div className="text-sm text-white/70">@pascaldamonpacino</div>
-                        </div>
-                        <ChevronRight className="h-5 w-5 ml-auto group-hover:translate-x-1 transition-transform" />
-                      </motion.a>
-                    </div>
-                  </motion.div>
-                </div>
-              </div>
-            </motion.div>
           </div>
         </div>
       </section>
